@@ -60,7 +60,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mrtdk.glass.GlassBox
 import com.mrtdk.glass.GlassBoxScope
-import com.mrtdk.glass.GlassContainer
+import com.mrtdk.glass.glassBackground
+import com.mrtdk.glass.glassEffect
+import com.mrtdk.glass.rememberGlassState
 import com.mrtdk.liquid_glass.ui.theme.LiquidglassuicomponentTheme
 import kotlin.math.roundToInt
 
@@ -116,107 +118,132 @@ fun GlassBoxDemo() {
         warpEdges = 0.5f
     }
 
+    val glassState = rememberGlassState()
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black)
     ) {
-        GlassContainer(
-            modifier = Modifier.fillMaxSize(),
-            content = {
-                // Background content with scrollable text and images
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .background(
-                            Brush.linearGradient(
-                                colors = listOf(
-                                    Color(0xFF1a1a2e), // Dark navy
-                                    Color(0xFF2d1b69), // Deep purple
-                                    Color(0xFF4a148c), // Royal purple
-                                    Color(0xFF1a237e), // Indigo
-                                    Color(0xFF0d47a1), // Bright blue
-                                    Color(0xFF6a1b9a), // Amethyst
-                                    Color(0xFF283593), // Deep indigo
-                                    Color(0xFF1565c0), // Azure
-                                    Color(0xFF16213e), // Deep blue
-                                    Color(0xFF0f3460)  // Ocean blue
-                                ),
-                            )
-                        )
-                        .windowInsetsPadding(WindowInsets.safeDrawing)
-                        .padding(16.dp)
-                ) {
-                    InfoCards()
-                    LoremIpsumText()
-
-                    DemoImages()
-                    ChessboardPattern()
-
-                    Spacer(modifier = Modifier.height(64.dp))
-                }
-            },
-            glassContent = {
-                if (componentType == 0) {
-                    GlassCard(
-                        buttonWidth = buttonWidth,
-                        buttonHeight = buttonHeight,
-                        cornerRadius = cornerRadius,
-                        scale = scale,
-                        blur = blur,
-                        distortion = distortion,
-                        elevation = elevation,
-                        tintRed = tintRed,
-                        tintGreen = tintGreen,
-                        tintBlue = tintBlue,
-                        tintAlpha = tintAlpha,
-                        darkness = darkness,
-                        warpEdges = warpEdges
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .glassBackground(glassState)
+                .background(
+                    Brush.linearGradient(
+                        colors = listOf(
+                            Color(0xFF1a1a2e), // Dark navy
+                            Color(0xFF2d1b69), // Deep purple
+                            Color(0xFF4a148c), // Royal purple
+                            Color(0xFF1a237e), // Indigo
+                            Color(0xFF0d47a1), // Bright blue
+                            Color(0xFF6a1b9a), // Amethyst
+                            Color(0xFF283593), // Deep indigo
+                            Color(0xFF1565c0), // Azure
+                            Color(0xFF16213e), // Deep blue
+                            Color(0xFF0f3460)  // Ocean blue
+                        ),
                     )
-                } else {
-                    GlassButton(
-                        buttonWidth = buttonWidth,
-                        buttonHeight = buttonHeight,
-                        cornerRadius = cornerRadius,
-                        scale = scale,
-                        blur = blur,
-                        distortion = distortion,
-                        elevation = elevation,
-                        tintRed = tintRed,
-                        tintGreen = tintGreen,
-                        tintBlue = tintBlue,
-                        tintAlpha = tintAlpha,
-                        darkness = darkness,
-                        warpEdges = warpEdges
-                    )
-                }
+                )
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .padding(16.dp)
+        ) {
+            InfoCards()
+            LoremIpsumText()
 
-                // Settings button to open bottom sheet - positioned above modal sheet
-                GlassBox(
-                    modifier = Modifier
-                        .clickable { showSettings = true }
-                        .padding(horizontal = 16.dp, vertical = 32.dp)
-                        .size(48.dp)
-                        .align(Alignment.TopEnd),
-                    elevation = 8.dp,
-                    warpEdges = 0.8f,
-                    darkness = 0.5f,
-                    contentAlignment = Alignment.Center,
-                    scale = 0.1f,
-                    blur = 0.4f,
-                    shape = RoundedCornerShape(16.dp),
-                    tint = Color.LightGray.copy(alpha = 0.8f),
+            DemoImages()
+            ChessboardPattern()
 
-                    ) {
-                    Icon(
-                        Icons.Default.Settings,
-                        contentDescription = "Settings",
-                        tint = Color.Black,
-                    )
-                }
-            }
-        )
+            Spacer(modifier = Modifier.height(64.dp))
+        }
+
+        if (componentType == 0) {
+//            GlassCard(
+//                buttonWidth = buttonWidth,
+//                buttonHeight = buttonHeight,
+//                cornerRadius = cornerRadius,
+//                scale = scale,
+//                blur = blur,
+//                distortion = distortion,
+//                elevation = elevation,
+//                tintRed = tintRed,
+//                tintGreen = tintGreen,
+//                tintBlue = tintBlue,
+//                tintAlpha = tintAlpha,
+//                darkness = darkness,
+//                warpEdges = warpEdges
+//            )
+        } else {
+//            GlassButton(
+//                buttonWidth = buttonWidth,
+//                buttonHeight = buttonHeight,
+//                cornerRadius = cornerRadius,
+//                scale = scale,
+//                blur = blur,
+//                distortion = distortion,
+//                elevation = elevation,
+//                tintRed = tintRed,
+//                tintGreen = tintGreen,
+//                tintBlue = tintBlue,
+//                tintAlpha = tintAlpha,
+//                darkness = darkness,
+//                warpEdges = warpEdges
+//            )
+        }
+
+        Box(
+            modifier = Modifier
+                .clickable { showSettings = true }
+                .padding(horizontal = 16.dp, vertical = 32.dp)
+                .glassEffect(glassState)
+                .align(Alignment.BottomCenter)
+                .size(250.dp, 100.dp),
+            contentAlignment = Alignment.Center,
+//            elevation = 8.dp,
+//            warpEdges = 0.8f,
+//            darkness = 0.5f,
+//            contentAlignment = Alignment.Center,
+//            scale = 0.1f,
+//            blur = 0.4f,
+//            shape = RoundedCornerShape(16.dp),
+//            tint = Color.LightGray.copy(alpha = 0.8f),
+
+        ) {
+            Text(
+                "Glass Button",
+                color = Color.White,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Medium
+            )
+        }
+
+
+        // Settings button to open bottom sheet - positioned above modal sheet
+        Box(
+            modifier = Modifier
+                .clickable { showSettings = true }
+                .padding(horizontal = 16.dp, vertical = 32.dp)
+                .align(Alignment.TopEnd)
+                .glassEffect(glassState)
+                .size(48.dp),
+            contentAlignment = Alignment.Center,
+//            elevation = 8.dp,
+//            warpEdges = 0.8f,
+//            darkness = 0.5f,
+//            contentAlignment = Alignment.Center,
+//            scale = 0.1f,
+//            blur = 0.4f,
+//            shape = RoundedCornerShape(16.dp),
+//            tint = Color.LightGray.copy(alpha = 0.8f),
+
+        ) {
+            Icon(
+                Icons.Default.Settings,
+                contentDescription = "Settings",
+                tint = Color.Black,
+            )
+        }
 
         // Modal Bottom Sheet
         if (showSettings) {
@@ -415,10 +442,10 @@ fun GlassBoxDemo() {
 
 @Composable
 private fun InfoCards() {
-        val isUsingShaders = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+    val isUsingShaders = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
     val renderingMode = if (isUsingShaders) "AGSL Shaders" else "Compose Fallback"
     val apiLevel = Build.VERSION.SDK_INT
-    
+
     repeat(4) { index ->
         Card(
             modifier = Modifier
